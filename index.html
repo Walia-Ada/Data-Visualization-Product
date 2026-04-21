@@ -1,0 +1,282 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.cc-wrap{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#333;background:#f0f0f0;border-radius:8px;overflow:hidden;border:0.5px solid #ccc;}
+.cc-topbar{background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:12px;padding:0 16px;height:50px;}
+.cc-logo{font-size:15px;font-weight:700;color:#333;letter-spacing:.02em;}
+.cc-logo span{color:#1a3569;font-size:11px;font-weight:600;letter-spacing:.08em;margin-left:6px;}
+.cc-search{flex:1;max-width:360px;border:1px solid #ccc;border-radius:4px;padding:6px 12px;font-size:13px;color:#999;background:#fafafa;}
+.cc-body{display:flex;min-height:520px;}
+.cc-sidebar{width:60px;background:#fff;border-right:1px solid #e8e8e8;display:flex;flex-direction:column;align-items:center;padding-top:8px;gap:4px;}
+.cc-nav-item{width:48px;display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:6px;cursor:pointer;font-size:10px;color:#666;gap:3px;}
+.cc-nav-item svg{width:18px;height:18px;stroke:#666;fill:none;stroke-width:1.5;}
+.cc-nav-item.active{background:#eef3f8;color:#1a3569;}
+.cc-nav-item.active svg{stroke:#1a3569;}
+.cc-org-avatar{width:32px;height:32px;border-radius:50%;background:#6c3483;display:flex;align-items:center;justify-content:center;margin-top:auto;margin-bottom:8px;cursor:pointer;}
+.cc-main{flex:1;display:flex;gap:0;}
+.cc-panel-left{width:260px;background:#fff;border-right:1px solid #e8e8e8;padding:16px;}
+.cc-panel-right{flex:1;padding:20px;background:#fff;}
+.cc-org-header{text-align:center;padding:12px 0 16px;border-bottom:1px solid #eee;margin-bottom:16px;}
+.cc-org-name{font-size:15px;font-weight:600;color:#222;line-height:1.4;margin-bottom:8px;}
+.cc-org-icon{width:36px;height:36px;margin:0 auto 8px;background:#6c3483;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cc-contact{font-size:12px;color:#555;}
+.cc-membership{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#444;padding:10px 0;border-bottom:1px solid #eee;margin-bottom:14px;}
+.cc-tools-header{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:#222;margin-bottom:10px;}
+.cc-tool-item{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:13px;color:#444;cursor:pointer;border-radius:4px;}
+.cc-tool-item:hover{background:#f5f5f5;}
+.cc-tool-item svg{width:16px;height:16px;stroke:#555;fill:none;stroke-width:1.5;flex-shrink:0;}
+.cc-tool-item.highlight{color:#1a3569;font-weight:500;}
+.cc-tool-item.highlight svg{stroke:#1a3569;}
+.btn-primary{background:#fff;border:1.5px solid #1a3569;color:#1a3569;padding:7px 16px;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;}
+.page{display:none;}
+.page.active{display:block;}
+.seg-wrap{display:inline-flex;border:1.5px solid #1a3569;border-radius:5px;overflow:hidden;}
+.seg-btn{padding:5px 16px;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;border:none;background:#fff;color:#1a3569;}
+.seg-btn.active{background:#1a3569;color:#fff;}
+.seg-btn:not(.active):hover{background:#f0f2f7;}
+.day-tabs{display:flex;gap:6px;margin-bottom:14px;align-items:center;}
+.day-tab{padding:5px 13px;font-size:12px;font-weight:600;color:#1a3569;cursor:pointer;border:2px solid #1a3569;background:#ffffff;font-family:inherit;border-radius:3px;}
+.day-tab.active{background:#1a3569;color:#ffffff;border-color:#1a3569;}
+.day-tab:not(.active):hover{background:#eef3f8;border-color:#1a3569;}
+.hmap-table{border-collapse:collapse;width:100%;font-size:11px;table-layout:fixed;}
+.hmap-table th{font-weight:600;color:#444;text-align:center;padding:0 0 6px;font-size:11px;}
+.hmap-table td.time-lbl{font-size:10px;color:#aaa;text-align:right;padding-right:8px;white-space:nowrap;vertical-align:middle;width:36px;border:none;}
+.hmap-table td.cell{padding:0;border-right:1px solid #ebebeb;border-bottom:1px solid #ebebeb;}
+.hmap-table td.cell:last-child{border-right:none;}
+.hmap-table tr:last-child td.cell{border-bottom:none;}
+.cell-inner{height:26px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:400;}
+</style>
+
+<div class="cc-wrap">
+  <div class="cc-topbar">
+    <div class="cc-logo">SSU <span>CLUBS CORNER</span></div>
+    <div class="cc-search">Search...</div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+      <div style="width:28px;height:28px;border-radius:50%;background:#e8e8e8;display:flex;align-items:center;justify-content:center;font-size:12px;color:#666;">A</div>
+    </div>
+  </div>
+
+  <div class="cc-body">
+    <div class="cc-sidebar">
+      <div class="cc-nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        Home
+      </div>
+      <div class="cc-nav-item">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Events
+      </div>
+      <div class="cc-nav-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Orgs
+      </div>
+      <div class="cc-nav-item">
+        <svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8L4 6v14a2 2 0 002 2z"/></svg>
+        News
+      </div>
+      <div class="cc-nav-item">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Forms
+      </div>
+      <div class="cc-org-avatar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+      </div>
+    </div>
+
+    <div class="cc-main">
+      <div class="cc-panel-left">
+        <div class="cc-org-header">
+          <div class="cc-org-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          </div>
+          <div class="cc-org-name">Women in Business<br>and Technology (TRC)</div>
+          <div class="cc-contact"><strong>Primary Contact:</strong> Mikaela</div>
+        </div>
+        <div class="cc-membership">
+          <span>Total Memberships</span>
+          <strong>54</strong>
+        </div>
+        <div class="cc-tools-header">
+          Organization Tools
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+        </div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Roster</div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>About</div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Events</div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8L4 6v14a2 2 0 002 2z"/></svg>News</div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Gallery</div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Documents</div>
+        <div class="cc-tool-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Finance</div>
+        <div class="cc-tool-item highlight" id="schedule-link" style="cursor:pointer;margin-top:6px;padding-top:10px;border-top:1px solid #eee;">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/></svg>
+          View Member Schedules
+        </div>
+      </div>
+
+      <div class="cc-panel-right">
+        <div class="page active" id="page-home">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div style="font-size:15px;font-weight:600;color:#222;">Upcoming Organization Events</div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div>
+              <div style="font-size:13px;color:#444;">0 Upcoming Events</div>
+              <div style="font-size:13px;color:#888;font-style:italic;">No Events</div>
+            </div>
+            <button class="btn-primary">CREATE EVENT</button>
+          </div>
+          <div style="border:1.5px dashed #ccc;border-radius:6px;padding:32px 20px 24px;text-align:center;color:#888;font-size:13px;">
+            <svg viewBox="0 0 285 285" width="90" height="90" style="display:block;margin:0 auto 12px;opacity:0.7;"><circle fill="#FFFFFF" cx="143.9" cy="141.7" r="128.1"/><path fill="#505050" d="M143.9,272.1c-71.9,0-130.4-58.5-130.4-130.4S72,11.2,143.9,11.2s130.4,58.5,130.4,130.4S215.8,272.1,143.9,272.1z M143.9,15.9c-69.4,0-125.8,56.5-125.8,125.8c0,69.4,56.5,125.8,125.8,125.8S269.7,211,269.7,141.7C269.7,72.3,213.2,15.9,143.9,15.9z"/><circle fill="#D3D3D3" cx="142.5" cy="141.7" r="79.3"/><path fill="#848484" d="M142.5,223.2c-45,0-81.5-36.6-81.5-81.5s36.6-81.5,81.5-81.5s81.5,36.6,81.5,81.5C224.2,186.6,187.5,223.2,142.5,223.2z M142.5,64.7c-42.5,0-77,34.5-77,77s34.6,77,77,77c42.5,0,77-34.5,77-77S185,64.7,142.5,64.7z"/><path fill="#F4F4F4" d="M194.8,272.7h-104c-1.2,0-2.3-1.1-2.3-2.3v-91.7c0-1.2,1.1-2.3,2.3-2.3h104c1.2,0,2.3,1.1,2.3,2.3v91.7C197.1,271.6,196,272.7,194.8,272.7z"/><path fill="#505050" d="M189,275H96.5c-5.7,0-10.4-4.7-10.4-10.4v-80.2c0-5.7,4.7-10.4,10.4-10.4H189c5.7,0,10.4,4.7,10.4,10.4v80.2C199.4,270.3,194.7,275,189,275z M96.5,178.7c-3.1,0-5.7,2.6-5.7,5.7v80.2c0,3.1,2.6,5.7,5.7,5.7H189c3.1,0,5.7-2.6,5.7-5.7v-80.2c0-3.1-2.6-5.7-5.7-5.7H96.5z"/><rect x="105.1" y="206" fill="#505050" width="16.1" height="11.7"/><rect x="134.7" y="206" fill="#505050" width="16.1" height="11.7"/><rect x="164.3" y="206" fill="#505050" width="16.1" height="11.7"/><rect x="105.1" y="226.3" fill="#505050" width="16.1" height="11.7"/><rect x="134.7" y="226.3" fill="#505050" width="16.1" height="11.7"/><rect x="164.3" y="226.3" fill="#505050" width="16.1" height="11.7"/><rect x="105.1" y="246.8" fill="#505050" width="16.1" height="11.7"/><rect x="134.7" y="246.8" fill="#505050" width="16.1" height="11.7"/><rect x="164.3" y="246.8" fill="#505050" width="16.1" height="11.7"/><path fill="#505050" d="M113.7,188.3c-2.4,0-4.5-2-4.5-4.5v-17.9c0-2.4,2-4.5,4.5-4.5c2.4,0,4.5,2,4.5,4.5v17.9C118.2,186.3,116.2,188.3,113.7,188.3z"/><path fill="#505050" d="M143.4,188.3c-2.4,0-4.5-2-4.5-4.5v-17.9c0-2.4,2-4.5,4.5-4.5s4.5,2,4.5,4.5v17.9C147.8,186.3,145.8,188.3,143.4,188.3z"/><path fill="#505050" d="M173,188.3c-2.4,0-4.5-2-4.5-4.5v-17.9c0-2.4,2-4.5,4.5-4.5c2.4,0,4.5,2,4.5,4.5v17.9C177.5,186.3,175.4,188.3,173,188.3z"/><rect x="108" y="109.7" transform="matrix(-0.9848 -0.1737 0.1737 -0.9848 238.2562 253.3177)" fill="#FFFFFF" width="44.5" height="13.1"/><rect x="111.5" y="73.9" transform="matrix(-0.9848 -0.1737 0.1737 -0.9848 248.0743 217.9341)" fill="#E0E0DF" width="44.1" height="48.4"/><path fill="#848484" d="M153,129.6l-48.6-8.6l9.4-53.6l48.6,8.6L153,129.6z M109.8,117.3l39.4,7l7.8-44.4l-39.4-7L109.8,117.3z"/><rect x="81.9" y="135.5" transform="matrix(-0.9723 0.2337 -0.2337 -0.9723 248.1824 257.4425)" fill="#FFFFFF" width="53.8" height="15.8"/><rect x="75.4" y="92.6" transform="matrix(-0.9723 0.2337 -0.2337 -0.9723 227.8472 201.4704)" fill="#E0E0DF" width="53.2" height="43.2"/><path fill="#848484" d="M82.9,160.6l-15.1-63l57.1-13.7l15.1,63L82.9,160.6z M73.4,101L86.3,155l48-11.6l-12.9-53.9L73.4,101z"/><rect x="81.3" y="133.3" transform="matrix(-0.9755 0.2199 -0.2199 -0.9755 243.7285 244.1384)" fill="#848484" width="53.9" height="4.7"/><path fill="#E0E0DF" d="M194.6,79.8l-28.2,61c0,0-1.5,5,4.1,5.5l63-21.1c0,0,6.3-6.7-11.4-28.5C222.1,96.8,205.2,74.9,194.6,79.8z"/><path fill="#EAEAEA" d="M194.4,84.1l10.2,23.9c0,0,16.2,16.9,25.4,17.8l-59.4,20.5l-4.1-5.5L194.4,84.1z"/><path fill="#848484" d="M170.8,148.7l-0.5-0.1c-3-0.3-4.5-1.6-5.3-2.8c-1.7-2.4-0.9-5.4-0.8-5.7l0.2-0.3l28.5-61.8l0.8-0.4c11.9-5.6,28.5,15.1,30.3,17.5c18,22.3,12.5,30.2,11.2,31.6l-0.4,0.5L170.8,148.7z"/><path fill="#FFFFFF" d="M178.3,138.7c-1,0-1.8-0.6-2.2-1.5c-0.5-1.2,0.2-2.5,1.4-3l29.5-10.4c-8.7-6-12.5-15.5-12.6-15.9c-0.5-1.2,0.2-2.5,1.3-3c1.2-0.5,2.5,0.2,3,1.3c0.1,0.1,4.6,11.5,14.9,15.9c0.8,0.4,1.5,1.2,1.4,2.2c0,0.9-0.6,1.8-1.5,2.1L179,138.5C178.7,138.6,178.5,138.7,178.3,138.7z"/><path fill="#F3F3F3" d="M40.7,143.2c-1.3,0-2.3-1.1-2.3-2.3C38.4,82.5,85.9,35,144.3,35c1.3,0,2.3,1.1,2.3,2.3c0,1.2-1.1,2.3-2.3,2.3c-55.8,0-101.2,45.4-101.2,101.2C43.1,142.1,42,143.2,40.7,143.2z"/></svg>
+            There are currently no upcoming events for your organization
+          </div>
+        </div>
+
+        <div class="page" id="page-schedule">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span id="back-btn" style="font-size:12px;color:#1a3569;cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1a3569" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Back
+            </span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;">
+            <div>
+              <div style="font-size:16px;font-weight:600;color:#1a1a1a;margin-bottom:3px;">Member availability</div>
+              <div id="sched-subtitle" style="font-size:12px;color:#aaa;">21 members</div>
+            </div>
+            <div class="seg-wrap">
+              <button class="seg-btn active" id="btn-all">All members</button>
+              <button class="seg-btn" id="btn-exec">Executives</button>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div class="day-tabs" id="day-tabs-wrap" style="margin-bottom:0;">
+              <button class="day-tab active" data-d="0">Mon</button>
+              <button class="day-tab active" data-d="1">Tue</button>
+              <button class="day-tab active" data-d="2">Wed</button>
+              <button class="day-tab active" data-d="3">Thu</button>
+              <button class="day-tab active" data-d="4">Fri</button>
+
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <div style="width:9px;height:9px;background:#e8e8e8;border:0.5px solid #ccc;"></div>
+              <span style="font-size:10px;color:#aaa;">few in class</span>
+              <div style="width:9px;height:9px;background:#1a3569;margin-left:4px;"></div>
+              <span style="font-size:10px;color:#aaa;">many in class</span>
+            </div>
+          </div>
+
+          <div id="sched-hmap"></div>
+          <div id="sched-best" style="margin-top:12px;padding-top:12px;border-top:1px solid #ebebeb;font-size:12px;color:#444;display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DAYS_L=['Mon','Tue','Wed','Thu','Fri'];
+const HRS=[8,9,10,11,12,13,14,15,16,17,18,19,20,21];
+const allClasses=[
+  [{d:1,s:12,e:15},{d:2,s:15,e:21},{d:3,s:16,e:22},{d:4,s:14,e:17}],
+  [{d:1,s:12,e:15},{d:2,s:15,e:21},{d:3,s:16,e:22}],
+  [{d:1,s:9,e:11},{d:1,s:12,e:15},{d:2,s:13,e:14}],
+  [{d:1,s:10,e:12},{d:1,s:14,e:16},{d:2,s:8,e:11}],
+  [{d:0,s:9,e:15},{d:2,s:13,e:14},{d:2,s:14,e:16}],
+  [{d:3,s:8,e:10},{d:1,s:12,e:15},{d:1,s:16,e:18}],
+  [{d:1,s:10,e:12},{d:4,s:10,e:12},{d:4,s:12,e:15}],
+  [{d:4,s:8,e:11},{d:1,s:12,e:14},{d:3,s:13,e:15}],
+  [{d:1,s:9,e:12},{d:0,s:12,e:15},{d:2,s:12,e:15}],
+  [{d:3,s:9,e:12},{d:3,s:12,e:15},{d:2,s:13,e:14}],
+  [{d:1,s:12,e:15},{d:2,s:15,e:21},{d:3,s:16,e:22}],
+  [{d:1,s:12,e:15},{d:2,s:13,e:14},{d:2,s:16,e:18}],
+  [{d:2,s:8,e:11},{d:3,s:8,e:11},{d:1,s:14,e:16}],
+  [{d:4,s:8,e:11},{d:1,s:12,e:14},{d:2,s:17,e:19}],
+  [{d:1,s:10,e:12},{d:0,s:14,e:17},{d:4,s:12,e:15}],
+  [{d:0,s:9,e:15},{d:1,s:16,e:19},{d:2,s:13,e:14}],
+  [{d:1,s:12,e:15},{d:2,s:15,e:21},{d:4,s:14,e:17}],
+  [{d:3,s:8,e:10},{d:1,s:12,e:15},{d:0,s:18,e:21}],
+  [{d:1,s:9,e:12},{d:0,s:12,e:15},{d:0,s:16,e:19}],
+  [{d:3,s:12,e:15},{d:3,s:9,e:12},{d:4,s:9,e:14}],
+  [{d:1,s:9,e:11},{d:1,s:12,e:15},{d:2,s:13,e:14}],
+];
+const execClasses=allClasses.slice(0,6);
+let currentSet=allClasses;
+const actD=new Set([0,1,2,3,4]);
+function buildMx(data){
+  const m={};
+  for(let d=0;d<5;d++){m[d]={};for(const h of HRS)m[d][h]=0;}
+  for(const sc of data){
+    const seen=new Set();
+    for(const c of sc)for(let h=c.s;h<Math.min(c.e,22);h++){const k=`${c.d},${h}`;if(HRS.includes(h)&&!seen.has(k)){seen.add(k);m[c.d][h]++;}}
+  }
+  return m;
+}
+function lerp(a,b,t){return Math.round(a+(b-a)*t);}
+function scaleColor(t){const l=[235,235,235],d=[26,53,105];return`rgb(${lerp(l[0],d[0],t)},${lerp(l[1],d[1],t)},${lerp(l[2],d[2],t)})`;}
+function hLbl(h){return h<12?`${h}am`:h===12?'12pm':`${h-12}pm`;}
+function renderHmap(){
+  const mx=buildMx(currentSet);
+  const TOT=currentSet.length;
+  let maxC=0;
+  for(let d=0;d<5;d++)for(const h of HRS)maxC=Math.max(maxC,mx[d][h]);
+  const vis=[0,1,2,3,4].filter(d=>actD.has(d));
+  let html='<table class="hmap-table"><thead><tr><th style="width:36px;"></th>';
+  for(const d of vis)html+=`<th>${DAYS_L[d]}</th>`;
+  html+='</tr></thead><tbody>';
+  for(const hr of HRS){
+    html+=`<tr><td class="time-lbl">${hLbl(hr)}</td>`;
+    for(const d of vis){
+      const n=mx[d][hr],t=maxC?n/maxC:0,free=TOT-n;
+      const bg=n?scaleColor(t):'#f9f9f9';
+      const tc=t>0.55?'#e8e8e8':'#444';
+      html+=`<td class="cell" title="${n} in class · ${free} available"><div class="cell-inner" style="background:${bg};color:${tc};">${n||''}</div></td>`;
+    }
+    html+='</tr>';
+  }
+  html+='</tbody></table>';
+  document.getElementById('sched-hmap').innerHTML=html;
+  const cells=[];
+  for(const d of vis)for(const hr of HRS)cells.push({d,hr,n:mx[d][hr]});
+  cells.sort((a,b)=>a.n-b.n);
+  let bh='<span style="font-size:11px;color:#888;margin-right:4px;">Best windows</span>';
+  let shown=0;
+  for(const x of cells){
+    if(shown>=3)break;
+    bh+=`<span style="border:1px solid #1a3569;color:#1a3569;padding:2px 10px;font-size:11px;">${DAYS_L[x.d]} ${hLbl(x.hr)} · ${TOT-x.n}</span>`;
+    shown++;
+  }
+  document.getElementById('sched-best').innerHTML=bh;
+}
+document.getElementById('btn-all').addEventListener('click',()=>{
+  currentSet=allClasses;
+  document.getElementById('sched-subtitle').textContent='21 members';
+  document.getElementById('btn-all').classList.add('active');
+  document.getElementById('btn-exec').classList.remove('active');
+  renderHmap();
+});
+document.getElementById('btn-exec').addEventListener('click',()=>{
+  currentSet=execClasses;
+  document.getElementById('sched-subtitle').textContent='6 executives';
+  document.getElementById('btn-exec').classList.add('active');
+  document.getElementById('btn-all').classList.remove('active');
+  renderHmap();
+});
+document.getElementById('schedule-link').addEventListener('click',()=>{
+  document.getElementById('page-home').classList.remove('active');
+  document.getElementById('page-schedule').classList.add('active');
+  renderHmap();
+});
+document.getElementById('back-btn').addEventListener('click',()=>{
+  document.getElementById('page-schedule').classList.remove('active');
+  document.getElementById('page-home').classList.add('active');
+});
+document.querySelectorAll('.day-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    const d=parseInt(tab.dataset.d);
+    if(actD.has(d)&&actD.size>1){actD.delete(d);tab.classList.remove('active');}
+    else{actD.add(d);tab.classList.add('active');}
+    renderHmap();
+  });
+});
+</script>
